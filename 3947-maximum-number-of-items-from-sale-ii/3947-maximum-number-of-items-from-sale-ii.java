@@ -1,56 +1,50 @@
 class Solution {
     public int maximumSaleItems(int[][] items, int budget) {
-        int cheapest = Integer.MAX_VALUE;
-        int maxFactor = 0;
-
-        // 1. Find the cheapest item price and the maximum factor
-        for (int[] item : items) {
-            cheapest = Math.min(cheapest, item[1]);
-            maxFactor = Math.max(maxFactor, item[0]);
+        int n=items.length;
+        int count[]=new int[n+1];
+        long min=Long.MAX_VALUE;
+        for(int i=0;i<n;i++){
+            count[items[i][0]]++;
+            if(items[i][1]<min){
+                min=items[i][1];
+            }
         }
 
-        // 2. Count frequency of each factor and accumulate multiples (Sieve approach)
-        int[] freq = new int[maxFactor + 1];
-        for (int[] item : items) {
-            freq[item[0]]++;
-        }
-
-        for (int i = 1; i <= maxFactor; i++) {
-            if (freq[i] > 0) {
-                for (int multiple = 2 * i; multiple <= maxFactor; multiple += i) {
-                    freq[i] += freq[multiple];
+        int temp[]=new int[n+1];
+        for(int i=1;i<=n;i++){
+            if(count[i]>0){
+                int m=-1;
+                for(int j=i;j<=n;j+=i){
+                    m+=count[j];
                 }
+                temp[i]=m;
             }
         }
 
-        // 3. Group profitable 2-for-1 deals (price <= 2 * cheapest) by price
-        TreeMap<Long, Long> costCount = new TreeMap<>();
-        for (int[] item : items) {
-            long cost = item[1];
-            // Subtract 1 to exclude the item itself
-            long freeCopiesAvailable = freq[item[0]] - 1; 
-
-            if (freeCopiesAvailable > 0 && cost <= 2L * cheapest) {
-                costCount.put(cost, costCount.getOrDefault(cost, 0L) + freeCopiesAvailable);
+        long[] deal=new long[n];
+        int dealcount=0;
+        long limit=min*2;
+        for(int i=0;i<n;i++){
+            int first=items[i][0];
+            int second=items[i][1];
+            int m=temp[first];
+            if(second<limit && m>0){               
+               deal[dealcount++]=((long)second<<32)|m;
             }
         }
-
-        // 4. Greedily buy the cheapest 2-item deals first, then single cheapest items
-        long remBudget = budget;
-        long totalItems = 0;
-
-        for (Map.Entry<Long, Long> entry : costCount.entrySet()) {
-            long cost = entry.getKey();
-            long maxPairs = entry.getValue();
-
-            long pairsToBuy = Math.min(maxPairs, remBudget / cost);
-            totalItems += 2 * pairsToBuy;
-            remBudget -= pairsToBuy * cost;
+        Arrays.sort(deal,0,dealcount);
+        long total=0;
+        for(int i=0;i<dealcount;i++){
+            long deals=deal[i];
+            int m=(int)(deals>>32);
+            int counts=(int)deals;
+            if(budget>=m){
+                long time=Math.min((long)counts,budget/m);
+                budget-=time*m;
+                total+=2*time;
+            }
         }
-
-        // Spend leftover budget on the cheapest single item
-        totalItems += remBudget / cheapest;
-
-        return (int) totalItems;
+        total+=budget/min;
+        return (int)total;
     }
 }
