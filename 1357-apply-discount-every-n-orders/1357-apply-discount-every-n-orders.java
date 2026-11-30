@@ -1,31 +1,34 @@
 class Cashier {
-    private int n;
-    private int discount;
+    private final int n;
+    private final double discountMultiplier;
     private int customerCount;
-    private Map<Integer, Integer> priceMap;
+    private final int[] pricesMap;
 
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
-        this.discount = discount;
+        // Pre-calculate the multiplier once instead of on every nth call
+        this.discountMultiplier = (100.0 - discount) / 100.0;
         this.customerCount = 0;
-        this.priceMap = new HashMap<>();
         
+        // Problem constraint: 1 <= products[i] <= 200
+        this.pricesMap = new int[201];
         for (int i = 0; i < products.length; i++) {
-            priceMap.put(products[i], prices[i]);
+            pricesMap[products[i]] = prices[i];
         }
     }
     
     public double getBill(int[] product, int[] amount) {
-        customerCount++;
-        double totalBill = 0.0;
+        // Use an integer accumulator to avoid floating-point math inside the loop
+        int totalBill = 0;
         
         for (int i = 0; i < product.length; i++) {
-            totalBill += priceMap.get(product[i]) * amount[i];
+            totalBill += pricesMap[product[i]] * amount[i];
         }
         
-        // Apply discount to every n-th customer
-        if (customerCount % n == 0) {
-            totalBill = totalBill * ((100.0 - discount) / 100.0);
+        // Reset counter instead of using the modulo (%) operator
+        if (++customerCount == n) {
+            customerCount = 0;
+            return totalBill * discountMultiplier;
         }
         
         return totalBill;
