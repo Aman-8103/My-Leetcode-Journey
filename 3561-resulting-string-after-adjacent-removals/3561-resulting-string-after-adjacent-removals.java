@@ -1,18 +1,21 @@
 class Solution {
     public String resultingString(String s) {
-        StringBuilder stk = new StringBuilder();
-        for (char c : s.toCharArray()) {
-            if (stk.length() > 0 && isContiguous(stk.charAt(stk.length() - 1), c)) {
-                stk.deleteCharAt(stk.length() - 1);
-            } else {
-                stk.append(c);
-            }
-        }
-        return stk.toString();
-    }
+        int n = s.length();
+        char[] stack = new char[n];
+        int top = -1;
 
-    private boolean isContiguous(char a, char b) {
-        int diff = Math.abs(a - b);
-        return diff == 1 || diff == 25;
+        for (int i = 0; i < n; i++) {
+            char c = s.charAt(i);
+            if (top >= 0) {
+                int diff = stack[top] - c;
+                if (diff == 1 || diff == -1 || diff == 25 || diff == -25) {
+                    top--;
+                    continue;
+                }
+            }
+            stack[++top] = c;
+        }
+
+        return new String(stack, 0, top + 1);
     }
 }
