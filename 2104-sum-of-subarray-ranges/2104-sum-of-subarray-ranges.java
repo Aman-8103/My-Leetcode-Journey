@@ -5,12 +5,11 @@ class Solution {
             int small=arr[i];
             int lar=arr[i];
             for(int j=i;j<arr.length;j++){
-                if(arr[j]>lar) lar=arr[j];
-                if(arr[j]<small) small=arr[j];
+                lar = Math.max(lar,arr[j]);
+                small = Math.min(small,arr[j]);
                 sum+=lar-small;
             }
         }
         return sum;
-        
     }
 }
