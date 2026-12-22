@@ -7,6 +7,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0050-powx-n](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0050-powx-n) |
+| [0066-plus-one](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0066-plus-one) |
 | [0069-sqrtx](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0069-sqrtx) |
 | [0453-minimum-moves-to-equal-array-elements](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0453-minimum-moves-to-equal-array-elements) |
 | [0462-minimum-moves-to-equal-array-elements-ii](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0462-minimum-moves-to-equal-array-elements-ii) |
@@ -220,6 +221,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0034-find-first-and-last-position-of-element-in-sorted-array) |
 | [0035-search-insert-position](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0035-search-insert-position) |
 | [0042-trapping-rain-water](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0042-trapping-rain-water) |
+| [0066-plus-one](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0066-plus-one) |
 | [0081-search-in-rotated-sorted-array-ii](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0081-search-in-rotated-sorted-array-ii) |
 | [0153-find-minimum-in-rotated-sorted-array](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0153-find-minimum-in-rotated-sorted-array) |
 | [0154-find-minimum-in-rotated-sorted-array-ii](https://github.com/Aman-8103/My-Leetcode-Journey/tree/master/0154-find-minimum-in-rotated-sorted-array-ii) |
